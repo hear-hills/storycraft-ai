@@ -1,0 +1,282 @@
+:root {
+  font-size: 14px;
+
+  /* ===== 间距 Token ===== */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --s9: 48px;
+  --s10: 64px;
+  --s11: 80px;
+  --s12: 96px;
+
+  /* ===== 圆角 Token ===== */
+  --r1: 10px;
+  --r2: 14px;
+  --r3: 18px;
+  --r4: 24px;
+
+  /* ===== 阴影 Token ===== */
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.28);
+  --shadow-glow: 0 0 0 1px rgba(80, 200, 190, 0.25), 0 10px 40px rgba(80, 200, 190, 0.12);
+
+  /* ===== 动效时长 ===== */
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 420ms;
+
+  /* ===== 背景色 ===== */
+  --bg-0: #070B12;
+  --bg-1: #0D1422;
+  --bg-2: #131D30;
+
+  /* ===== 文本色 ===== */
+  --text-strong: #ECF3FF;
+  --text-main: #C7D5EA;
+  --text-muted: #8CA0BD;
+
+  /* ===== 品牌与强调 ===== */
+  --brand-500: #19B7A5;
+  --brand-400: #34C8B7;
+  --accent-500: #F0B35F;
+  --accent-400: #F7C984;
+
+  /* ===== 功能色 ===== */
+  --success: #2AB673;
+  --warning: #E7A743;
+  --danger: #E06C6C;
+
+  /* ===== 边框与分割 ===== */
+  --border-soft: rgba(160, 185, 220, 0.18);
+  --border-strong: rgba(190, 210, 240, 0.34);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-0);
+  color: var(--text-main);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 移动端适配 */
+@media (max-width: 640px) {
+  :root {
+    font-size: 13px;
+  }
+}
+
+/* 移动端安全区域（适配刘海屏） */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 移动端滚动条更细 */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+/* 禁止移动端长按选择/弹出菜单 */
+.no-select {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 富文本编辑器基础样式 */
+.rich-text-editor {
+  outline: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.rich-text-editor:empty:before {
+  content: attr(data-placeholder);
+  color: #4B5563;
+  cursor: text;
+  pointer-events: none;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUpMore {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--duration-normal) ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--duration-normal) ease-out;
+}
+
+/* 幽灵文本光标闪烁 */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.ghost-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* ===== 欢迎页专用样式 ===== */
+
+/* 按钮基础 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  font-weight: 500;
+  border-radius: var(--r1);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+  border: none;
+  outline: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: var(--brand-500);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-400);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* 次按钮 */
+.btn-secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  background: rgba(160, 185, 220, 0.06);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* 按钮尺寸 */
+.btn-h40 { height: 40px; padding: 0 var(--s5); font-size: 0.9rem; }
+.btn-h48 { height: 48px; padding: 0 var(--s6); font-size: 1rem; }
+.btn-h52 { height: 52px; padding: 0 var(--s7); font-size: 1.05rem; }
+
+/* 卡片基础 */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r3);
+  transition: all var(--duration-normal) ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+/* 容器 */
+.welcome-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--s11);
+}
+
+@media (max-width: 768px) {
+  .welcome-container {
+    padding: 0 var(--s4);
+  }
+}
+
+/* 渐变背景 */
+.hero-gradient {
+  background:
+    radial-gradient(1200px 600px at 75% 20%, rgba(25, 183, 165, 0.18), rgba(7, 11, 18, 0)),
+    radial-gradient(800px 500px at 15% 0%, rgba(240, 179, 95, 0.10), rgba(7, 11, 18, 0));
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific - temp/test files
+_b64*.txt
+_gen*.py
+debug*.txt
+_test*.txt
+test*.txt
+test_write.txt
+b64_output.txt
+gen_*.py
+jifeng_*.txt
+profiles_b64.txt
+smoke-*.ps1
+start-project.cmd
+start-project.ps1
+dy
+test')
+Dict[str
+
+# Build outputs
+backend/build/
+backend/dist/
+backend/.storycraft_chroma/
+desktop/build/
+desktop/release/
+frontend/dist/
+
+# CodeGraph
+.codegraph/
+codegraph/
+codegraph/dist/
+codegraph/node_modules/
+
+# Understand Anything
+.understand-anything/
+
+# Desktop
+desktop/node_modules/
+
+# Temp
+temp_docx/
+frontend/tmp-*.json
+*.log
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Docker
+docker-data/
+
+# Backups
+backend/backups/
+backend/db_backups/

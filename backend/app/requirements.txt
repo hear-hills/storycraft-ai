@@ -1,0 +1,16 @@
+fastapi==0.116.0
+uvicorn[standard]==0.35.0
+sqlalchemy==2.0.43
+aiosqlite==0.21.0
+pydantic>=2.12,<3
+pydantic-settings>=2.10,<3
+email-validator==2.2.0
+python-jose==3.5.0
+PyJWT==2.10.1
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.20
+redis==6.4.0
+openai==1.102.0
+chromadb==1.0.20
+neo4j==5.28.2
+httpx==0.28.1

@@ -1,0 +1,25 @@
+[Unit]
+Description=StoryCraft AI Backend
+After=network.target
+
+[Service]
+Type=simple
+User=storycraft
+Group=storycraft
+WorkingDirectory=/opt/storycraft-ai/backend
+Environment=PYTHONUNBUFFERED=1
+Environment=DATABASE_URL=sqlite+aiosqlite:////opt/storycraft-ai/backend/storycraft.db
+Environment=REDIS_URL=redis://127.0.0.1:6379
+Environment=CHROMA_URL=127.0.0.1:8001
+Environment=NEO4J_URI=bolt://127.0.0.1:7687
+Environment=NEO4J_USER=neo4j
+Environment=NEO4J_PASSWORD=password
+Environment=CORS_ORIGINS=["https://__DOMAIN__","http://__DOMAIN__"]
+Environment=JWT_SECRET_KEY=change-this-in-production
+Environment=JWT_REFRESH_SECRET_KEY=change-this-too
+ExecStart=/opt/storycraft-ai/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

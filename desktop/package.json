@@ -1,0 +1,77 @@
+{
+  "name": "storycraft-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "description": "StoryCraft AI desktop app",
+  "author": "StoryCraft AI",
+  "scripts": {
+    "dev": "electron .",
+    "build:frontend": "npm --prefix ../frontend run build",
+    "build:backend": "powershell -ExecutionPolicy Bypass -File ../scripts/build-backend-exe.ps1",
+    "pack:win": "electron-builder --win nsis",
+    "build:all": "npm run build:frontend && npm run build:backend && npm run pack:win"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "ai.storycraft.desktop",
+    "productName": "StoryCraft AI",
+    "copyright": "Copyright © 2026 StoryCraft AI",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "frontend",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../backend/dist/storycraft-backend.exe",
+        "to": "backend/storycraft-backend.exe"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "StoryCraftAI-Setup-${version}.${ext}",
+      "publisherName": "StoryCraft AI",
+      "signingHashAlgorithms": [
+        "sha256"
+      ],
+      "rfc3161TimeStampServer": "http://timestamp.digicert.com"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "license": "build/license.txt"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://updates.storycraft.ai/desktop/"
+      }
+    ]
+  }
+}

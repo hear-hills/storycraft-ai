@@ -1,0 +1,146 @@
+/* frontend/src/styles/stream.css */
+
+/* 流式光标样式 */
+@keyframes pulse-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.stream-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  animation: pulse-cursor 0.8s ease-in-out infinite;
+}
+
+/* 打字机效果 */
+@keyframes typewriter-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.typewriter-char {
+  animation: typewriter-reveal 0.05s ease-out forwards;
+}
+
+/* 思考波纹 */
+@keyframes thinking-ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+  }
+}
+
+.thinking-ripple {
+  animation: thinking-ripple 1.5s ease-out infinite;
+}
+
+/* 幽灵文本样式 */
+.ghost-text {
+  border: 2px dashed rgba(139, 92, 246, 0.4);
+  background: rgba(139, 92, 246, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.3s ease;
+}
+
+.ghost-text:hover {
+  border-color: rgba(139, 92, 246, 0.6);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.ghost-text.adopted {
+  border-style: solid;
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.05);
+}
+
+/* 流式进度条 */
+@keyframes stream-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+.stream-progress-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.stream-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.3),
+    transparent
+  );
+  animation: stream-progress 2s linear infinite;
+}
+
+/* 消息淡入 */
+@keyframes message-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: message-fade-in 0.3s ease-out forwards;
+}
+
+/* 卡片闪光 */
+@keyframes card-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.card-generating {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: card-shimmer 2s linear infinite;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  .stream-message {
+    padding: 12px;
+    gap: 8px;
+  }
+  
+  .guardian-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  
+  .card-actions {
+    flex-wrap: wrap;
+  }
+}
